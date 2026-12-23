@@ -1,8 +1,9 @@
 import { useMemo, useState, type FormEvent } from 'react'
 import { useMutation, useQuery } from 'convex/react'
-import { AlertCircle, Loader2 } from 'lucide-react'
+import { AlertCircle, Clock, Loader2 } from 'lucide-react'
 import { api } from '../../../convex/_generated/api'
 import type { Id } from '../../../convex/_generated/dataModel'
+import { AppDatePicker } from '../ui/DatePicker'
 import { AppDialog } from '../ui/Dialog'
 import { AppSelect } from '../ui/Select'
 import { parseAppError } from '../../lib/errors'
@@ -105,32 +106,26 @@ export function WalkInReservationModal({
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div>
-            <label
-              htmlFor="wi-date"
-              className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-400"
-            >
+            <span className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-400">
               Date
-            </label>
-            <input
+            </span>
+            <AppDatePicker
               id="wi-date"
-              type="date"
-              required
+              ariaLabel="Walk-in date"
               value={reservationDate}
-              onChange={(e) => setReservationDate(e.target.value)}
-              className={INPUT_CLASS}
+              onChange={setReservationDate}
+              className="py-2"
             />
           </div>
 
           <div>
-            <label
-              htmlFor="wi-time"
-              className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-400"
-            >
+            <span className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-400">
               Time Slot
-            </label>
+            </span>
             <AppSelect
               id="wi-time"
               ariaLabel="Walk-in time slot"
+              icon={<Clock className="h-3.5 w-3.5" />}
               value={String(slotTimeMinutes)}
               onValueChange={(val) => setSlotTimeMinutes(Number(val))}
               options={validSlots.map((slot) => ({
@@ -162,12 +157,9 @@ export function WalkInReservationModal({
         </div>
 
         <div>
-          <label
-            htmlFor="wi-table"
-            className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-400"
-          >
+          <span className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-400">
             Available Table ({availableTables.length} open)
-          </label>
+          </span>
           <AppSelect
             id="wi-table"
             ariaLabel="Available table"

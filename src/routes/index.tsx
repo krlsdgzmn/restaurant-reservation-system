@@ -3,10 +3,11 @@ import { Link, createFileRoute } from '@tanstack/react-router'
 import { useQuery } from 'convex/react'
 import {
   Box,
-  Calendar,
   Clock,
   LayoutGrid,
   Loader2,
+  Minus,
+  Plus,
   Shield,
   Sparkles,
   Users,
@@ -16,6 +17,8 @@ import type { Id } from '../../convex/_generated/dataModel'
 import { BookingConfirmationCard } from '../components/booking/BookingConfirmationCard'
 import { BookingForm } from '../components/booking/BookingForm'
 import { TableList2DView } from '../components/booking/TableList2DView'
+import { TableZoneList } from '../components/booking/TableZoneList'
+import { AppDatePicker } from '../components/ui/DatePicker'
 import { AppSelect } from '../components/ui/Select'
 import { AppTabs } from '../components/ui/Tabs'
 import type {
@@ -121,7 +124,7 @@ function CustomerReservationPage() {
 
   return (
     <div className="min-h-screen">
-      {/* Minimal Luxury Header */}
+      {/* Header */}
       <header className="sticky top-0 z-30 border-b border-white/8 bg-[#0d0c0b]/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3.5">
@@ -161,10 +164,10 @@ function CustomerReservationPage() {
           />
         ) : (
           <div className="space-y-6">
-            {/* Editorial Intro + View Switcher */}
+            {/* Intro + View Switcher */}
             <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
               <div>
-                <div className="inline-flex items-center gap-1.5 rounded-full border border-[#d4a853]/25 bg-[#d4a853]/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#e7c57c]">
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-[#d4a853]/25 bg-[#d4a853]/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#e7c57c]">
                   <Sparkles className="h-3 w-3" />
                   <span>Interactive Dining Room</span>
                 </div>
@@ -172,8 +175,8 @@ function CustomerReservationPage() {
                   Reserve Your Table
                 </h1>
                 <p className="mt-2 max-w-xl text-sm leading-relaxed text-stone-400">
-                  Select your evening, explore our candlelit dining room in 3D,
-                  and claim your exact table with real-time availability.
+                  Select your date, time, and party size, then explore our
+                  candlelit dining room in 3D or 2D to claim your exact table.
                 </p>
               </div>
 
@@ -206,43 +209,34 @@ function CustomerReservationPage() {
               </div>
             </div>
 
-            {/* Unified Concierge Filter Bar */}
+            {/* Unified Concierge Filter Bar with Custom Base UI Calendar + Select + Guest Stepper */}
             <section
               aria-label="Reservation date, time, and party size"
               className="grid grid-cols-1 gap-4 rounded-2xl border border-white/10 bg-[#161412]/90 p-4 shadow-xl backdrop-blur-md sm:grid-cols-3 lg:grid-cols-4"
             >
               <div>
-                <label
-                  htmlFor="booking-date"
-                  className="mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-400"
-                >
-                  <Calendar className="h-3.5 w-3.5 text-[#d4a853]" />
+                <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-400">
                   Date
-                </label>
-                <input
+                </span>
+                <AppDatePicker
                   id="booking-date"
-                  type="date"
-                  min={todayStr}
-                  max={maxDateStr}
+                  ariaLabel="Reservation date"
                   value={reservationDate}
-                  onChange={(e) => {
-                    if (e.target.value) setReservationDate(e.target.value)
-                  }}
-                  className="w-full rounded-xl border border-white/10 bg-[#1c1916] px-3.5 py-2.5 text-sm font-medium text-[#f5f0e8] transition-colors hover:border-white/20 focus:border-[#d4a853]/80 focus:outline-none focus:ring-2 focus:ring-[#d4a853]/25"
+                  onChange={setReservationDate}
+                  minDate={todayStr}
+                  maxDate={maxDateStr}
+                  timeZone={timezone}
                 />
               </div>
 
               <div>
-                <label
-                  htmlFor="booking-time"
-                  className="mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-400"
-                >
-                  <Clock className="h-3.5 w-3.5 text-[#d4a853]" />
+                <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-400">
                   Seating Time
-                </label>
+                </span>
                 <AppSelect
                   id="booking-time"
                   ariaLabel="Reservation time slot"
+                  icon={<Clock className="h-4 w-4" />}
                   value={
                     bookableSlots.length > 0 ? String(slotTimeMinutes) : null
                   }
@@ -257,23 +251,35 @@ function CustomerReservationPage() {
               </div>
 
               <div>
-                <label
-                  htmlFor="booking-guests"
-                  className="mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-400"
-                >
-                  <Users className="h-3.5 w-3.5 text-[#d4a853]" />
+                <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-400">
                   Guests
-                </label>
-                <AppSelect
-                  id="booking-guests"
-                  ariaLabel="Party size"
-                  value={String(guestCount)}
-                  onValueChange={(val) => setGuestCount(Number(val))}
-                  options={[1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({
-                    value: String(n),
-                    label: `${n} ${n === 1 ? 'Guest' : 'Guests'}`,
-                  }))}
-                />
+                </span>
+                <div className="flex h-[42px] items-center justify-between rounded-xl border border-white/10 bg-[#1c1916] px-2">
+                  <button
+                    type="button"
+                    aria-label="Decrease guest count"
+                    disabled={guestCount <= 1}
+                    onClick={() => setGuestCount((n) => Math.max(1, n - 1))}
+                    className="flex h-7 w-7 items-center justify-center rounded-lg text-stone-400 transition-colors hover:bg-white/8 hover:text-[#f5f0e8] disabled:cursor-not-allowed disabled:opacity-35"
+                  >
+                    <Minus className="h-3.5 w-3.5" />
+                  </button>
+                  <div className="flex items-center gap-1.5 text-sm font-medium tabular-nums text-[#f5f0e8]">
+                    <Users className="h-3.5 w-3.5 text-[#d4a853]" />
+                    <span>
+                      {guestCount} {guestCount === 1 ? 'Guest' : 'Guests'}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    aria-label="Increase guest count"
+                    disabled={guestCount >= 8}
+                    onClick={() => setGuestCount((n) => Math.min(8, n + 1))}
+                    className="flex h-7 w-7 items-center justify-center rounded-lg text-stone-400 transition-colors hover:bg-white/8 hover:text-[#f5f0e8] disabled:cursor-not-allowed disabled:opacity-35"
+                  >
+                    <Plus className="h-3.5 w-3.5" />
+                  </button>
+                </div>
               </div>
 
               <div className="flex flex-col justify-center rounded-xl border border-white/6 bg-black/25 px-4 py-2.5 sm:col-span-3 lg:col-span-1">
@@ -294,7 +300,7 @@ function CustomerReservationPage() {
                           : 'bg-rose-500'
                       }`}
                     />
-                    <span>
+                    <span className="tabular-nums">
                       <span
                         className={
                           availableCount > 0
@@ -313,35 +319,45 @@ function CustomerReservationPage() {
 
             {/* Two-Column Interactive Stage + Concierge Form */}
             <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-              <div className="lg:col-span-7 xl:col-span-8">
+              <div className="space-y-5 lg:col-span-7 xl:col-span-8">
                 {availability === undefined ? (
                   <div className="flex h-[500px] items-center justify-center rounded-2xl border border-white/10 bg-[#161412] text-sm text-stone-400 sm:h-[600px]">
                     <Loader2 className="mr-2.5 h-5 w-5 animate-spin text-[#d4a853]" />
                     Preparing the dining room...
                   </div>
-                ) : viewMode === '3d' && isClient ? (
-                  <Suspense
-                    fallback={
-                      <div className="flex h-[500px] items-center justify-center rounded-2xl border border-white/10 bg-[#161412] text-sm text-stone-400 sm:h-[600px]">
-                        <Loader2 className="mr-2.5 h-5 w-5 animate-spin text-[#d4a853]" />
-                        Lighting the 3D dining room...
-                      </div>
-                    }
-                  >
-                    <LazyRestaurantFloorPlan3D
+                ) : (
+                  <>
+                    {viewMode === '3d' && isClient ? (
+                      <Suspense
+                        fallback={
+                          <div className="flex h-[500px] items-center justify-center rounded-2xl border border-white/10 bg-[#161412] text-sm text-stone-400 sm:h-[600px]">
+                            <Loader2 className="mr-2.5 h-5 w-5 animate-spin text-[#d4a853]" />
+                            Lighting the 3D dining room...
+                          </div>
+                        }
+                      >
+                        <LazyRestaurantFloorPlan3D
+                          tables={tables}
+                          selectedTableId={selectedTable?._id ?? null}
+                          onSelectTable={(t) => setSelectedTableId(t._id)}
+                          onSwitchTo2D={() => setViewMode('2d')}
+                        />
+                      </Suspense>
+                    ) : (
+                      <TableList2DView
+                        tables={tables}
+                        selectedTableId={selectedTable?._id ?? null}
+                        onSelectTable={(t) => setSelectedTableId(t._id)}
+                      />
+                    )}
+
+                    <TableZoneList
                       tables={tables}
                       selectedTableId={selectedTable?._id ?? null}
+                      guestCount={guestCount}
                       onSelectTable={(t) => setSelectedTableId(t._id)}
-                      onSwitchTo2D={() => setViewMode('2d')}
                     />
-                  </Suspense>
-                ) : (
-                  <TableList2DView
-                    tables={tables}
-                    selectedTableId={selectedTable?._id ?? null}
-                    guestCount={guestCount}
-                    onSelectTable={(t) => setSelectedTableId(t._id)}
-                  />
+                  </>
                 )}
               </div>
 

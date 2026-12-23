@@ -22,10 +22,13 @@ function computeChairPlacements(
     const radius = Math.max(width, depth) / 2 + 0.38
     for (let i = 0; i < count; i++) {
       const angle = (i / count) * Math.PI * 2
+      const x = Math.cos(angle) * radius
+      const z = Math.sin(angle) * radius
       chairs.push({
-        x: Math.cos(angle) * radius,
-        z: Math.sin(angle) * radius,
-        rotY: -angle + Math.PI / 2,
+        x,
+        z,
+        // Local +Z faces forward, so orient chair inward toward table center (0, 0)
+        rotY: Math.atan2(-x, -z),
       })
     }
     return chairs

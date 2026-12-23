@@ -3,7 +3,6 @@ import { createFileRoute } from '@tanstack/react-router'
 import { useMutation, useQuery } from 'convex/react'
 import {
   AlertCircle,
-  Calendar,
   Check,
   Clock,
   Eye,
@@ -22,6 +21,7 @@ import {
   type EnrichedAdminReservation,
 } from '../../components/admin/ReservationDetailModal'
 import { WalkInReservationModal } from '../../components/admin/WalkInReservationModal'
+import { AppDatePicker } from '../../components/ui/DatePicker'
 import { AppSelect } from '../../components/ui/Select'
 import { StatusBadge } from '../../components/ui/StatusBadge'
 import { AppSwitch } from '../../components/ui/Switch'
@@ -123,9 +123,7 @@ function AdminReservationsDashboard() {
   const reservations = (listResult?.reservations ??
     []) as EnrichedAdminReservation[]
   const counts = listResult?.counts
-  const totalCovers = reservations
-    .filter((r) => r.status === 'pending' || r.status === 'confirmed')
-    .reduce((sum, r) => sum + r.guestCount, 0)
+  const expectedGuests = listResult?.expectedGuests
 
   return (
     <AdminShell
@@ -162,6 +160,9 @@ function AdminReservationsDashboard() {
             <div className="mt-2 text-2xl font-semibold tracking-tight tabular-nums text-amber-300">
               {counts?.pending ?? '—'}
             </div>
+            <div className="mt-1 text-[11px] text-stone-500">
+              Awaiting staff review
+            </div>
           </div>
           <div className="rounded-2xl border border-white/10 bg-[#161412] p-4">
             <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-400">
@@ -170,13 +171,19 @@ function AdminReservationsDashboard() {
             <div className="mt-2 text-2xl font-semibold tracking-tight tabular-nums text-emerald-300">
               {counts?.confirmed ?? '—'}
             </div>
+            <div className="mt-1 text-[11px] text-stone-500">
+              Approved & walk-in tables
+            </div>
           </div>
           <div className="rounded-2xl border border-white/10 bg-[#161412] p-4">
             <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-400">
-              Active Covers
+              Expected Guests
             </div>
             <div className="mt-2 text-2xl font-semibold tracking-tight tabular-nums text-[#f5f0e8]">
-              {listResult ? totalCovers : '—'}
+              {expectedGuests ?? '—'}
+            </div>
+            <div className="mt-1 text-[11px] text-stone-500">
+              Total diners (pending & confirmed)
             </div>
           </div>
           <div className="rounded-2xl border border-white/10 bg-[#161412] p-4">
@@ -186,6 +193,9 @@ function AdminReservationsDashboard() {
             <div className="mt-2 text-2xl font-semibold tracking-tight tabular-nums text-sky-300">
               {counts?.completed ?? '—'}
             </div>
+            <div className="mt-1 text-[11px] text-stone-500">
+              Finished dining visits
+            </div>
           </div>
         </div>
 
@@ -193,30 +203,16 @@ function AdminReservationsDashboard() {
         <div className="rounded-2xl border border-white/10 bg-[#161412] p-4 shadow-xl">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex flex-wrap items-center gap-3">
-              <div className="flex items-center gap-2">
-                <Calendar className="h-4 w-4 text-[#d4a853]" />
-                <input
-                  type="date"
-                  aria-label="Filter reservations by date"
+              <div className="w-56">
+                <AppDatePicker
+                  ariaLabel="Filter reservations by date"
                   disabled={!filterByDate}
                   value={selectedDate}
-                  onChange={(e) => {
-                    if (e.target.value) setSelectedDate(e.target.value)
-                  }}
-                  className="rounded-xl border border-white/10 bg-[#1c1916] px-3 py-2 text-sm font-medium text-[#f5f0e8] disabled:opacity-40"
+                  onChange={setSelectedDate}
+                  timeZone={timezone}
+                  className="py-2"
                 />
               </div>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedDate(getTodayDateString(timezone))
-                  setFilterByDate(true)
-                }}
-                className="rounded-xl border border-white/10 bg-white/4 px-3 py-2 text-xs font-semibold text-stone-300 transition-colors hover:border-white/20 hover:text-[#f5f0e8]"
-              >
-                Today
-              </button>
 
               <AppSwitch
                 id="filter-by-date-switch"
@@ -400,20 +396,18 @@ function AdminReservationsDashboard() {
                 .
               </p>
             </div>
-            <div className="flex items-center gap-2">
-              <Clock className="h-4 w-4 text-[#d4a853]" />
-              <div className="w-36">
-                <AppSelect
-                  ariaLabel="Inspect table availability at time slot"
-                  value={String(overviewSlot)}
-                  onValueChange={(val) => setOverviewSlot(Number(val))}
-                  options={validSlots.map((slot) => ({
-                    value: String(slot),
-                    label: formatMinutesLabel(slot),
-                  }))}
-                  className="py-1.5"
-                />
-              </div>
+            <div className="w-40">
+              <AppSelect
+                ariaLabel="Inspect table availability at time slot"
+                icon={<Clock className="h-3.5 w-3.5" />}
+                value={String(overviewSlot)}
+                onValueChange={(val) => setOverviewSlot(Number(val))}
+                options={validSlots.map((slot) => ({
+                  value: String(slot),
+                  label: formatMinutesLabel(slot),
+                }))}
+                className="py-1.5"
+              />
             </div>
           </div>
 

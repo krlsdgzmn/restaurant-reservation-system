@@ -12,12 +12,16 @@ import {
 } from 'lucide-react'
 import { api } from '../../../convex/_generated/api'
 import { AppCheckbox } from '../ui/Checkbox'
+import { AppDialog } from '../ui/Dialog'
 import { parseAppError } from '../../lib/errors'
 import { formatDateHeading, formatMinutesLabel } from '../../lib/format'
 import type {
   BookingConfirmation,
   PublicTableWithAvailability,
 } from './types'
+
+const INPUT_CLASS =
+  'w-full rounded-xl border border-white/10 bg-[#1c1916] px-3.5 py-2.5 text-sm text-[#f5f0e8] placeholder:text-stone-500 transition-colors hover:border-white/20 focus:border-[#d4a853]/80 focus:outline-none focus:ring-2 focus:ring-[#d4a853]/25'
 
 export function BookingForm({
   selectedTable,
@@ -49,6 +53,8 @@ export function BookingForm({
   const [customerEmail, setCustomerEmail] = useState('')
   const [notes, setNotes] = useState('')
   const [privacyConsent, setPrivacyConsent] = useState(false)
+  const [consentError, setConsentError] = useState(false)
+  const [showPrivacyModal, setShowPrivacyModal] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -60,6 +66,11 @@ export function BookingForm({
   async function handleSubmit(e: FormEvent) {
     e.preventDefault()
     if (!selectedTable) return
+    if (!privacyConsent) {
+      setConsentError(true)
+      return
+    }
+    setConsentError(false)
     setError(null)
     setSubmitting(true)
 
@@ -92,7 +103,6 @@ export function BookingForm({
 
   return (
     <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#161412] shadow-2xl">
-      {/* Subtle Brass Accent Top Border */}
       <div className="h-0.5 w-full bg-gradient-to-r from-transparent via-[#d4a853]/70 to-transparent" />
 
       <div className="p-6">
@@ -129,7 +139,7 @@ export function BookingForm({
                 </div>
                 <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/12 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300 ring-1 ring-emerald-400/25">
                   <CheckCircle2 className="h-3 w-3" />
-                  Held
+                  Selected
                 </span>
               </div>
 
@@ -194,7 +204,7 @@ export function BookingForm({
               value={customerName}
               onChange={(e) => setCustomerName(e.target.value)}
               placeholder="Juan Dela Cruz"
-              className="w-full rounded-xl border border-white/10 bg-[#1c1916] px-3.5 py-2.5 text-sm text-[#f5f0e8] placeholder:text-stone-500 transition-colors focus:border-[#d4a853]/80 focus:outline-none focus:ring-2 focus:ring-[#d4a853]/25"
+              className={INPUT_CLASS}
             />
           </div>
 
@@ -213,7 +223,7 @@ export function BookingForm({
               value={customerPhone}
               onChange={(e) => setCustomerPhone(e.target.value)}
               placeholder="0917 123 4567"
-              className="w-full rounded-xl border border-white/10 bg-[#1c1916] px-3.5 py-2.5 text-sm text-[#f5f0e8] placeholder:text-stone-500 transition-colors focus:border-[#d4a853]/80 focus:outline-none focus:ring-2 focus:ring-[#d4a853]/25"
+              className={INPUT_CLASS}
             />
           </div>
 
@@ -232,7 +242,7 @@ export function BookingForm({
               value={customerEmail}
               onChange={(e) => setCustomerEmail(e.target.value)}
               placeholder="juan@example.com"
-              className="w-full rounded-xl border border-white/10 bg-[#1c1916] px-3.5 py-2.5 text-sm text-[#f5f0e8] placeholder:text-stone-500 transition-colors focus:border-[#d4a853]/80 focus:outline-none focus:ring-2 focus:ring-[#d4a853]/25"
+              className={INPUT_CLASS}
             />
           </div>
 
@@ -250,30 +260,51 @@ export function BookingForm({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Anniversary, dietary preferences, high chair..."
-              className="w-full resize-none rounded-xl border border-white/10 bg-[#1c1916] px-3.5 py-2.5 text-sm text-[#f5f0e8] placeholder:text-stone-500 transition-colors focus:border-[#d4a853]/80 focus:outline-none focus:ring-2 focus:ring-[#d4a853]/25"
+              className={`${INPUT_CLASS} resize-none`}
             />
           </div>
 
-          {/* RA 10173 Privacy Disclosure */}
-          <div className="rounded-xl border border-white/8 bg-black/25 p-3.5">
-            <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold text-stone-300">
-              <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
-              <span>Data Privacy Notice (RA 10173)</span>
-            </div>
-            <p className="text-[11px] leading-relaxed text-stone-400">
-              Under the Philippine Data Privacy Act (RA 10173), your details are
-              used strictly to manage your reservation, accessible only to
-              authorized staff, and never displayed publicly.
-            </p>
+          {/* Concise RA 10173 Consent with Inline Validation & Modal Disclosure */}
+          <div
+            className={`rounded-xl border px-3.5 py-3 transition-colors ${
+              consentError
+                ? 'border-rose-500/60 bg-rose-500/10'
+                : privacyConsent
+                  ? 'border-[#d4a853]/35 bg-[#d4a853]/8'
+                  : 'border-white/10 bg-black/20 hover:border-white/15'
+            }`}
+          >
             <AppCheckbox
               id="ra-10173-consent"
               checked={privacyConsent}
-              onCheckedChange={setPrivacyConsent}
-              required
-              className="mt-2.5 text-xs text-stone-200"
+              onCheckedChange={(checked) => {
+                setPrivacyConsent(checked)
+                if (checked) setConsentError(false)
+              }}
+              className="text-xs text-stone-300"
             >
-              I consent to the processing of my reservation details. *
+              I agree to the{' '}
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.preventDefault()
+                  setShowPrivacyModal(true)
+                }}
+                className="font-medium text-[#e7c57c] underline decoration-[#d4a853]/50 underline-offset-2 hover:text-[#f5f0e8]"
+              >
+                Data Privacy Notice (RA 10173)
+              </button>{' '}
+              for processing my reservation. *
             </AppCheckbox>
+            {consentError && (
+              <p
+                role="alert"
+                className="mt-2 flex items-center gap-1.5 text-[11px] font-medium text-rose-300"
+              >
+                <AlertCircle className="h-3.5 w-3.5 shrink-0 text-rose-400" />
+                <span>Please agree to the Data Privacy Notice to proceed.</span>
+              </p>
+            )}
           </div>
 
           <button
@@ -298,6 +329,32 @@ export function BookingForm({
           </p>
         </form>
       </div>
+
+      <AppDialog
+        open={showPrivacyModal}
+        onOpenChange={setShowPrivacyModal}
+        title={
+          <span className="flex items-center gap-2">
+            <ShieldCheck className="h-4 w-4 text-emerald-400" />
+            Data Privacy Notice (RA 10173)
+          </span>
+        }
+        description="Philippine Data Privacy Act of 2012"
+      >
+        <div className="space-y-3 p-6 text-sm leading-relaxed text-stone-300">
+          <p>
+            In compliance with Republic Act No. 10173 (Philippine Data Privacy
+            Act of 2012), we collect only the personal information necessary to
+            confirm and manage your table reservation: your full name, contact
+            number, and optional email address.
+          </p>
+          <p>
+            Your personal details are strictly restricted to authorized
+            restaurant staff, are never exposed in public floor plan views, and
+            are never shared with third parties.
+          </p>
+        </div>
+      </AppDialog>
     </div>
   )
 }

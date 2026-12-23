@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Select } from '@base-ui/react/select'
 import { Check, ChevronDown } from 'lucide-react'
 
@@ -14,6 +15,7 @@ export function AppSelect<T extends string>({
   options,
   placeholder = 'Select an option',
   disabled = false,
+  icon,
   className = '',
 }: {
   id?: string
@@ -23,6 +25,7 @@ export function AppSelect<T extends string>({
   options: readonly SelectOption<T>[]
   placeholder?: string
   disabled?: boolean
+  icon?: ReactNode
   className?: string
 }) {
   const items = options.map((opt) => ({ value: opt.value, label: opt.label }))
@@ -43,7 +46,10 @@ export function AppSelect<T extends string>({
         aria-label={ariaLabel}
         className={`flex w-full items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#1c1916] px-3.5 py-2.5 text-left text-sm font-medium text-[#f5f0e8] transition-colors hover:border-white/20 focus-visible:border-[#d4a853]/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d4a853]/25 data-disabled:cursor-not-allowed data-disabled:opacity-45 ${className}`}
       >
-        <Select.Value placeholder={placeholder} className="truncate" />
+        <span className="flex items-center gap-2 truncate">
+          {icon && <span className="shrink-0 text-[#d4a853]">{icon}</span>}
+          <Select.Value placeholder={placeholder} className="truncate" />
+        </span>
         <Select.Icon className="shrink-0 text-stone-400">
           <ChevronDown className="h-4 w-4" />
         </Select.Icon>

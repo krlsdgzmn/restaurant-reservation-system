@@ -371,13 +371,18 @@ export const adminListReservations = query({
       completed: 0,
       'no-show': 0,
     }
+    let expectedGuests = 0
     for (const r of countSource) {
       counts[r.status]++
+      if (r.status === 'pending' || r.status === 'confirmed') {
+        expectedGuests += r.guestCount
+      }
     }
 
     return {
       reservations: enriched,
       counts,
+      expectedGuests,
       timezone: settings.timezone,
     }
   },
