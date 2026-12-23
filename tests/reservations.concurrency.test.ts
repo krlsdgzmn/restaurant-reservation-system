@@ -53,7 +53,7 @@ async function setupSeededEnv() {
   await t.mutation(api.seed.seedInitialRestaurantData, {})
   const adminAuth = await t.mutation(api.auth.setupInitialAdmin, {
     name: 'Test Manager',
-    email: 'manager@solana.ph',
+    email: 'manager@example.com',
     password: 'StrongPassword!123',
   })
   const tables = await t.query(api.tables.adminListTables, {
@@ -401,13 +401,13 @@ describe('Admin Authentication & Role-Based Access Control', () => {
     await t.mutation(api.auth.createStaffUser, {
       sessionToken: adminToken,
       name: 'Host Staff',
-      email: 'host@solana.ph',
+      email: 'host@example.com',
       password: 'StaffPassword!123',
       role: 'staff',
     })
 
     const staffLogin = await t.mutation(api.auth.login, {
-      email: 'host@solana.ph',
+      email: 'host@example.com',
       password: 'StaffPassword!123',
     })
     expect(staffLogin.ok).toBe(true)
@@ -439,7 +439,7 @@ describe('Admin Authentication & Role-Based Access Control', () => {
     // Brute-force lockout after 5 wrong password attempts
     for (let i = 0; i < 5; i++) {
       const failed = await t.mutation(api.auth.login, {
-        email: 'manager@solana.ph',
+        email: 'manager@example.com',
         password: 'WrongPassword!',
       })
       expect(failed.ok).toBe(false)
@@ -449,7 +449,7 @@ describe('Admin Authentication & Role-Based Access Control', () => {
     }
 
     const locked = await t.mutation(api.auth.login, {
-      email: 'manager@solana.ph',
+      email: 'manager@example.com',
       password: 'StrongPassword!123',
     })
     expect(locked.ok).toBe(false)

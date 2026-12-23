@@ -10,7 +10,7 @@ import {
 import { useMutation, useQuery } from 'convex/react'
 import { api } from '../../convex/_generated/api'
 
-const STORAGE_KEY = 'solana_staff_session_token'
+const STORAGE_KEY = 'restaurant_staff_session_token'
 
 export interface AdminUser {
   _id: string

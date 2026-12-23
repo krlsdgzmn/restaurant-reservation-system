@@ -26,15 +26,17 @@ export function TableList2DView({
   }
 
   return (
-    <div className="rounded-2xl border border-white/10 bg-[#161412] p-5 shadow-xl">
-      <div className="mb-2.5 flex items-center justify-between">
+    <div className="rounded-2xl border border-white/10 bg-[#161412] p-4 shadow-xl sm:p-5">
+      <div className="mb-2.5 flex items-center justify-between gap-2">
         <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-stone-400">
           Architectural 2D Floor Map
         </span>
-        <span className="text-xs text-stone-500">Select any glowing table</span>
+        <span className="text-[11px] text-stone-500 sm:text-xs">
+          Tap any green table
+        </span>
       </div>
 
-      <div className="relative h-64 w-full overflow-hidden rounded-xl border border-white/10 bg-[#110f0d]">
+      <div className="relative h-56 w-full overflow-hidden rounded-xl border border-white/10 bg-[#110f0d] sm:h-64">
         <div
           className="pointer-events-none absolute inset-0 opacity-25"
           style={{
@@ -88,14 +90,14 @@ export function TableList2DView({
               aria-label={`Table ${table.tableNumber}, ${table.zone}, seats ${table.capacity}, ${table.availabilityStatus.replace('_', ' ')}`}
               aria-pressed={isSelected}
               style={{ left: `${leftPct}%`, top: `${topPct}%` }}
-              className={`absolute -translate-x-1/2 -translate-y-1/2 border px-2.5 py-1.5 text-center transition-all ${
+              className={`absolute -translate-x-1/2 -translate-y-1/2 border px-1.5 py-1 text-center transition-all sm:px-2.5 sm:py-1.5 ${
                 table.shape === 'round' ? 'rounded-full' : 'rounded-lg'
               } ${colorClasses}`}
             >
-              <div className="font-mono text-xs font-bold leading-none">
+              <div className="font-mono text-[10px] font-bold leading-none sm:text-xs">
                 {table.tableNumber}
               </div>
-              <div className="mt-0.5 text-[10px] opacity-80">
+              <div className="mt-0.5 text-[9px] opacity-80 sm:text-[10px]">
                 {table.capacity}p
               </div>
             </button>

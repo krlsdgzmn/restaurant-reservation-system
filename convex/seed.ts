@@ -1,4 +1,4 @@
-import { mutation } from './_generated/server'
+import { internalMutation, mutation } from './_generated/server'
 import { v } from 'convex/values'
 import { requireAdmin } from './lib/authz'
 import { DEFAULT_SETTINGS } from './lib/time'
@@ -179,5 +179,30 @@ export const seedInitialRestaurantData = mutation({
       settingsCreated,
       tablesCreated,
     }
+  },
+})
+
+/**
+ * CLI-only internal mutation to reset restaurant settings (e.g., restaurantName)
+ * to DEFAULT_SETTINGS without wiping reservations or staff accounts.
+ * Run via: `bunx convex run seed:resetDefaultSettings`
+ */
+export const resetDefaultSettings = internalMutation({
+  args: {},
+  handler: async (ctx) => {
+    const now = Date.now()
+    const existing = await ctx.db.query('restaurantSettings').first()
+    if (existing) {
+      await ctx.db.patch(existing._id, {
+        ...DEFAULT_SETTINGS,
+        updatedAt: now,
+      })
+      return { updated: true, restaurantName: DEFAULT_SETTINGS.restaurantName }
+    }
+    await ctx.db.insert('restaurantSettings', {
+      ...DEFAULT_SETTINGS,
+      updatedAt: now,
+    })
+    return { updated: false, created: true, restaurantName: DEFAULT_SETTINGS.restaurantName }
   },
 })

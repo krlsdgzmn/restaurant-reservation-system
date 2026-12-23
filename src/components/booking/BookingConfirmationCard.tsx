@@ -36,7 +36,7 @@ export function BookingConfirmationCard({
     <div className="mx-auto max-w-xl overflow-hidden rounded-3xl border border-[#d4a853]/30 bg-[#161412] shadow-[0_24px_80px_rgba(0,0,0,0.65)]">
       <div className="h-1 w-full bg-gradient-to-r from-transparent via-[#d4a853] to-transparent" />
 
-      <div className="p-8">
+      <div className="p-5 sm:p-8">
         <div className="flex flex-col items-center text-center">
           <div className="flex h-14 w-14 items-center justify-center rounded-full border border-emerald-400/30 bg-emerald-500/12 text-emerald-300 shadow-[0_0_24px_rgba(52,211,153,0.2)]">
             <CheckCircle2 className="h-7 w-7" />
@@ -60,7 +60,7 @@ export function BookingConfirmationCard({
             <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#e7c57c]">
               Booking Reference
             </div>
-            <div className="mt-1 font-mono text-2xl font-bold tracking-wider text-[#f5f0e8]">
+            <div className="mt-1 font-mono text-xl font-bold tracking-wider text-[#f5f0e8] sm:text-2xl">
               {confirmation.bookingReference}
             </div>
           </div>

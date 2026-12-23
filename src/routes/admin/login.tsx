@@ -7,6 +7,7 @@ import {
   Loader2,
   Lock,
   ShieldPlus,
+  UtensilsCrossed,
 } from 'lucide-react'
 import { api } from '../../../convex/_generated/api'
 import { AppCheckbox } from '../../components/ui/Checkbox'
@@ -91,7 +92,7 @@ function AdminLoginPage() {
                 {isInitialSetup ? (
                   <ShieldPlus className="h-5 w-5" />
                 ) : (
-                  <span className="text-base font-bold tracking-tight">S</span>
+                  <UtensilsCrossed className="h-5 w-5" />
                 )}
               </div>
               <div>
@@ -100,7 +101,7 @@ function AdminLoginPage() {
                 </h1>
                 <p className="text-xs text-stone-400">
                   {isInitialSetup
-                    ? 'Create the first administrator account for Solana.'
+                    ? 'Create the first administrator account for your restaurant.'
                     : 'Authorized restaurant personnel only.'}
                 </p>
               </div>
@@ -138,7 +139,7 @@ function AdminLoginPage() {
                       minLength={2}
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="Maria Santos"
+                      placeholder="Alex Rivera"
                       className="w-full rounded-xl border border-white/10 bg-[#1c1916] px-3.5 py-2.5 text-sm text-[#f5f0e8] placeholder:text-stone-500 focus:border-[#d4a853]/80 focus:outline-none focus:ring-2 focus:ring-[#d4a853]/25"
                     />
                   </div>
@@ -158,7 +159,7 @@ function AdminLoginPage() {
                     autoComplete="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="manager@solana.ph"
+                    placeholder="admin@example.com"
                     className="w-full rounded-xl border border-white/10 bg-[#1c1916] px-3.5 py-2.5 text-sm text-[#f5f0e8] placeholder:text-stone-500 focus:border-[#d4a853]/80 focus:outline-none focus:ring-2 focus:ring-[#d4a853]/25"
                   />
                 </div>

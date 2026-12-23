@@ -1,4 +1,4 @@
-# Solana Kitchen & Table — Interactive 3D Restaurant Reservation System (MVP)
+# Interactive 3D Restaurant Reservation System (MVP)
 
 A production-conscious restaurant reservation web application featuring a modular **interactive 3D restaurant floor plan**, a synchronized **2D Map & List fallback**, **server-side transactional double-booking prevention**, and a **protected staff admin dashboard**.
 

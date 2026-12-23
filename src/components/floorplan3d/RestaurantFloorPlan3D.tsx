@@ -78,7 +78,7 @@ export default function RestaurantFloorPlan3D({
   }
 
   const fallbackUI = (
-    <div className="flex h-[500px] flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#161412] p-8 text-center">
+    <div className="flex h-[360px] flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#161412] p-6 text-center sm:h-[480px] sm:p-8">
       <p className="text-lg font-semibold tracking-tight text-[#f5f0e8]">
         3D View Unavailable on This Device
       </p>
@@ -102,7 +102,7 @@ export default function RestaurantFloorPlan3D({
 
   return (
     <WebGLErrorBoundary fallback={fallbackUI}>
-      <div className="relative h-[500px] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#110f0d] shadow-[0_24px_80px_rgba(0,0,0,0.55)] sm:h-[600px]">
+      <div className="relative h-[360px] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#110f0d] shadow-[0_24px_80px_rgba(0,0,0,0.55)] sm:h-[480px] lg:h-[580px]">
         <Canvas
           shadows
           dpr={[1, 2]}
@@ -172,7 +172,7 @@ export default function RestaurantFloorPlan3D({
         </Canvas>
 
         {/* Top-left Glass Legend Overlay */}
-        <div className="pointer-events-none absolute top-4 left-4 flex flex-wrap items-center gap-3 rounded-xl border border-white/10 bg-[#141210]/80 px-3.5 py-2 text-[11px] font-medium text-stone-300 backdrop-blur-md">
+        <div className="pointer-events-none absolute top-2.5 left-2.5 flex max-w-[calc(100%-6.5rem)] flex-wrap items-center gap-x-2.5 gap-y-1 rounded-xl border border-white/10 bg-[#141210]/85 px-2.5 py-1.5 text-[10px] font-medium text-stone-300 backdrop-blur-md sm:top-4 sm:left-4 sm:max-w-none sm:gap-3 sm:px-3.5 sm:py-2 sm:text-[11px]">
           <span className="inline-flex items-center gap-1.5">
             <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
             Available
@@ -185,37 +185,39 @@ export default function RestaurantFloorPlan3D({
             <span className="h-2 w-2 rounded-full bg-rose-500" />
             Reserved
           </span>
-          <span className="inline-flex items-center gap-1.5">
+          <span className="hidden items-center gap-1.5 sm:inline-flex">
             <span className="h-2 w-2 rounded-full bg-stone-500" />
             Size Mismatch
           </span>
         </div>
 
         {/* Top-right Reset Camera Button */}
-        <div className="absolute top-4 right-4">
+        <div className="absolute top-2.5 right-2.5 sm:top-4 sm:right-4">
           <button
             type="button"
             onClick={handleResetCamera}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-white/12 bg-[#141210]/80 px-3.5 py-2 text-xs font-medium text-stone-200 backdrop-blur-md transition-colors hover:border-[#d4a853]/50 hover:text-[#f5f0e8]"
+            aria-label="Reset 3D camera view"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-white/12 bg-[#141210]/85 px-2.5 py-1.5 text-[11px] font-medium text-stone-200 backdrop-blur-md transition-colors hover:border-[#d4a853]/50 hover:text-[#f5f0e8] sm:px-3.5 sm:py-2 sm:text-xs"
           >
             <RotateCcw className="h-3.5 w-3.5 text-[#d4a853]" />
-            <span>Reset View</span>
+            <span className="hidden sm:inline">Reset View</span>
+            <span className="sm:hidden">Reset</span>
           </button>
         </div>
 
         {/* Bottom HUD */}
-        <div className="pointer-events-none absolute right-4 bottom-4 left-4 flex flex-wrap items-end justify-between gap-3">
+        <div className="pointer-events-none absolute right-2.5 bottom-2.5 left-2.5 flex flex-wrap items-end justify-between gap-2 sm:right-4 sm:bottom-4 sm:left-4 sm:gap-3">
           {selectedTable ? (
-            <div className="pointer-events-auto flex items-center gap-3.5 rounded-xl border border-[#d4a853]/45 bg-[#161412]/90 px-4 py-3 shadow-2xl backdrop-blur-md">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#d4a853] font-mono text-xs font-bold text-[#141210]">
+            <div className="pointer-events-auto flex items-center gap-2.5 rounded-xl border border-[#d4a853]/45 bg-[#161412]/90 px-3 py-2 shadow-2xl backdrop-blur-md sm:gap-3.5 sm:px-4 sm:py-3">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#d4a853] font-mono text-xs font-bold text-[#141210] sm:h-10 sm:w-10">
                 {selectedTable.tableNumber}
               </div>
-              <div className="text-xs">
-                <div className="font-semibold text-[#f5f0e8]">
+              <div className="min-w-0 text-xs">
+                <div className="truncate font-semibold text-[#f5f0e8]">
                   Table {selectedTable.tableNumber}
                   {selectedTable.label ? ` · ${selectedTable.label}` : ''}
                 </div>
-                <div className="mt-1 flex items-center gap-3 text-stone-400">
+                <div className="mt-0.5 flex items-center gap-2.5 text-[11px] text-stone-400 sm:mt-1 sm:gap-3 sm:text-xs">
                   <span className="inline-flex items-center gap-1">
                     <MapPin className="h-3 w-3 text-[#d4a853]" />
                     {selectedTable.zone}
@@ -231,9 +233,12 @@ export default function RestaurantFloorPlan3D({
               </div>
             </div>
           ) : (
-            <div className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-[#141210]/80 px-3.5 py-2 text-xs text-stone-300 backdrop-blur-md">
-              <Compass className="h-3.5 w-3.5 text-[#d4a853]" />
-              <span>Drag to orbit · Scroll to zoom · Click any glowing table</span>
+            <div className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#141210]/85 px-3 py-1.5 text-[11px] text-stone-300 backdrop-blur-md sm:gap-2 sm:px-3.5 sm:py-2 sm:text-xs">
+              <Compass className="h-3.5 w-3.5 shrink-0 text-[#d4a853]" />
+              <span className="sm:hidden">Drag · Pinch · Tap a table</span>
+              <span className="hidden sm:inline">
+                Drag to orbit · Scroll to zoom · Click any glowing table
+              </span>
             </div>
           )}
         </div>

@@ -140,7 +140,7 @@ export function AppDatePicker({
         id={id}
         disabled={disabled}
         aria-label={ariaLabel}
-        className={`flex w-full items-center justify-between gap-2.5 rounded-xl border border-white/10 bg-[#1c1916] px-3.5 py-2.5 text-left text-sm font-medium text-[#f5f0e8] transition-colors hover:border-white/20 focus-visible:border-[#d4a853]/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d4a853]/25 disabled:cursor-not-allowed disabled:opacity-45 ${className}`}
+        className={`flex w-full items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#1c1916] px-3 py-2.5 text-left text-sm font-medium text-[#f5f0e8] transition-colors hover:border-white/20 focus-visible:border-[#d4a853]/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d4a853]/25 disabled:cursor-not-allowed disabled:opacity-45 sm:px-3.5 ${className}`}
       >
         <span className="flex items-center gap-2 truncate">
           <CalendarIcon className="h-4 w-4 shrink-0 text-[#d4a853]" />
@@ -151,10 +151,11 @@ export function AppDatePicker({
       <Popover.Portal>
         <Popover.Positioner
           sideOffset={8}
+          collisionPadding={12}
           align="start"
           className="z-60 outline-none"
         >
-          <Popover.Popup className="w-[300px] rounded-2xl border border-white/12 bg-[#1a1714] p-3.5 text-[#f5f0e8] shadow-[0_20px_60px_rgba(0,0,0,0.72)] outline-none transition-all duration-150 data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0">
+          <Popover.Popup className="w-[min(300px,calc(100vw-24px))] rounded-2xl border border-white/12 bg-[#1a1714] p-3.5 text-[#f5f0e8] shadow-[0_20px_60px_rgba(0,0,0,0.72)] outline-none transition-all duration-150 data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0">
             {/* Quick Presets */}
             <div className="mb-3 flex items-center gap-1.5 border-b border-white/8 pb-3">
               {[

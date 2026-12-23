@@ -20,7 +20,7 @@ export function TableZoneList({
   }
 
   return (
-    <div className="space-y-5 rounded-2xl border border-white/10 bg-[#161412] p-5 shadow-xl">
+    <div className="space-y-4 rounded-2xl border border-white/10 bg-[#161412] p-4 shadow-xl sm:space-y-5 sm:p-5">
       {zones.map((zone) => {
         const zoneTables = tables.filter((t) => t.zone === zone)
         return (
@@ -52,13 +52,13 @@ export function TableZoneList({
                           : 'cursor-not-allowed border-white/6 bg-black/20 opacity-55'
                     }`}
                   >
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="font-semibold text-[#f5f0e8]">
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+                        <span className="text-sm font-semibold text-[#f5f0e8]">
                           Table {table.tableNumber}
                         </span>
                         {table.label && (
-                          <span className="text-xs text-stone-400">
+                          <span className="truncate text-xs text-stone-400">
                             · {table.label}
                           </span>
                         )}

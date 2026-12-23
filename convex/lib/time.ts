@@ -1,7 +1,7 @@
 export const DEFAULT_RESTAURANT_TIMEZONE = 'Asia/Manila'
 
 export const DEFAULT_SETTINGS = {
-  restaurantName: 'Solana Kitchen & Table',
+  restaurantName: 'Restaurant',
   timezone: DEFAULT_RESTAURANT_TIMEZONE,
   openTimeMinutes: 11 * 60, // 11:00
   closeTimeMinutes: 22 * 60, // 22:00

@@ -58,6 +58,7 @@ export function AppSelect<T extends string>({
       <Select.Portal>
         <Select.Positioner
           sideOffset={6}
+          collisionPadding={12}
           alignItemWithTrigger={false}
           className="z-60 outline-none"
         >

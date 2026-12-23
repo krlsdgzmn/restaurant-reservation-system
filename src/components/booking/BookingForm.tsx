@@ -21,7 +21,7 @@ import type {
 } from './types'
 
 const INPUT_CLASS =
-  'w-full rounded-xl border border-white/10 bg-[#1c1916] px-3.5 py-2.5 text-sm text-[#f5f0e8] placeholder:text-stone-500 transition-colors hover:border-white/20 focus:border-[#d4a853]/80 focus:outline-none focus:ring-2 focus:ring-[#d4a853]/25'
+  'w-full rounded-xl border border-white/10 bg-[#1c1916] px-3.5 py-2.5 text-base text-[#f5f0e8] placeholder:text-stone-500 transition-colors hover:border-white/20 focus:border-[#d4a853]/80 focus:outline-none focus:ring-2 focus:ring-[#d4a853]/25 sm:text-sm'
 
 export function BookingForm({
   selectedTable,
@@ -105,7 +105,7 @@ export function BookingForm({
     <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#161412] shadow-2xl">
       <div className="h-0.5 w-full bg-gradient-to-r from-transparent via-[#d4a853]/70 to-transparent" />
 
-      <div className="p-6">
+      <div className="p-4 sm:p-6">
         <div className="border-b border-white/8 pb-4">
           <h2 className="text-lg font-semibold tracking-tight text-[#f5f0e8]">
             Guest Details
@@ -143,16 +143,14 @@ export function BookingForm({
                 </span>
               </div>
 
-              <div className="grid grid-cols-3 gap-2 border-t border-white/8 pt-3 text-[11px] text-stone-300">
+              <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 border-t border-white/8 pt-3 text-[11px] text-stone-300">
                 <div className="flex items-center gap-1.5">
                   <Calendar className="h-3.5 w-3.5 shrink-0 text-[#d4a853]" />
-                  <span className="truncate">
-                    {formatDateHeading(reservationDate)}
-                  </span>
+                  <span>{formatDateHeading(reservationDate)}</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <Clock className="h-3.5 w-3.5 shrink-0 text-[#d4a853]" />
-                  <span className="truncate">
+                  <span>
                     {formatMinutesLabel(slotTimeMinutes)} ({durationMinutes}m)
                   </span>
                 </div>
